@@ -55,6 +55,7 @@
       font-size: 1rem;
     }
     .btn:hover { background: #16a34a; }
+    .btn:disabled { background: #86efac; cursor: not-allowed; }
     section { padding: 48px 0; }
     h2 { text-align: center; font-size: 1.5rem; margin-bottom: 28px; color: #0f172a; }
     .grid {
@@ -126,7 +127,8 @@
     .copy-note {
       margin-top: 8px;
       font-size: 0.88rem;
-      color: #4b5563;
+      color: #16a34a;
+      font-weight: 600;
       min-height: 20px;
     }
 
@@ -164,9 +166,16 @@
     }
     .form-group textarea { resize: vertical; min-height: 100px; }
     .feedback-box .btn { width: 100%; }
+    .fb-result {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 22px;
+    }
     .fb-alt {
       text-align: center;
-      margin-top: 14px;
+      margin-top: 10px;
       font-size: 0.9rem;
     }
     .fb-alt button {
@@ -268,10 +277,10 @@
       <div class="feedback-box">
         <h2 id="fb-title">Feedback & Comentarii</h2>
         <p id="fb-sub">Ați testat serviciul sau aveți o sugestie? Lăsați un mesaj scurt.</p>
-        <form action="https://formsubmit.co/eugene.rosca@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="Feedback nou - utilitati-auto">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://eugenerosca.github.io/utilitati-auto/#feedback">
+        <form id="feedback-form">
+          <input type="hidden" name="access_key" value="1fce74be-dc63-4c5e-9608-ab777ad3cfbe">
+          <input type="hidden" name="subject" value="Feedback nou - utilitati-auto">
+          <input type="hidden" name="from_name" value="Site Utilitati Auto">
           <div class="form-group">
             <label for="fb-name" id="fb-name-lbl">Numele dumneavoastră</label>
             <input type="text" id="fb-name" name="Nume" required>
@@ -291,6 +300,7 @@
             <textarea id="fb-msg" name="Comentariu" required></textarea>
           </div>
           <button type="submit" class="btn" id="fb-submit">Trimite feedback</button>
+          <div id="fb-result" class="fb-result"></div>
         </form>
         <div class="fb-alt">
           <button type="button" id="fb-mailto-btn" onclick="sendFeedbackMailto()">Sau trimiteți direct din aplicația dumneavoastră de email</button>
@@ -305,17 +315,17 @@
         <div class="contact-group">
           <div class="contact-item">
             <div class="contact-links">
-              <a href="https://wa.me/41786964996" class="wa" target="_blank">WhatsApp</a>
-              <button type="button" class="copy-btn" id="copy-wa-btn" onclick="copyText('+41 78 696 49 96', 'wa-status')">Copiați numărul</button>
+              <button type="button" class="wa" id="wa-btn" onclick="openWa()">WhatsApp</button>
+              <button type="button" class="copy-btn" id="copy-wa-btn" onclick="copyWa()">Copiați numărul</button>
             </div>
-            <div class="copy-note" id="wa-status">+41 78 696 49 96</div>
+            <div class="copy-note" id="wa-status"></div>
           </div>
           <div class="contact-item">
             <div class="contact-links">
-              <a href="mailto:eugene.rosca@gmail.com" class="mail" id="mail-btn">Trimiteți Email</a>
-              <button type="button" class="copy-btn" id="copy-mail-btn" onclick="copyText('eugene.rosca@gmail.com', 'mail-status')">Copiați adresa</button>
+              <button type="button" class="mail" id="mail-btn" onclick="openMail()">Trimiteți Email</button>
+              <button type="button" class="copy-btn" id="copy-mail-btn" onclick="copyMail()">Copiați adresa</button>
             </div>
-            <div class="copy-note" id="mail-status">eugene.rosca@gmail.com</div>
+            <div class="copy-note" id="mail-status"></div>
           </div>
         </div>
       </div>
@@ -333,6 +343,12 @@
 
   <script>
     let currentLang = 'ro';
+
+    // Date codificate Base64 (nu apar în clar în HTML)
+    const _em = "ZXVnZW5lLnJvc2NhQGdtYWlsLmNvbQ==";
+    const _ph = "KzQxIDc4IDY5NiA0OSA5Ng==";
+    const _wa = "NDE3ODY5NjQ5OTY=";
+
     const translations = {
       ro: {
         title: "Automatizare Utilități & Indexuri | Pentru Mici Imobile",
@@ -371,13 +387,17 @@
         fbRatingLbl: "Evaluare",
         fbMsgLbl: "Comentariu",
         fbSubmit: "Trimite feedback",
+        fbSending: "Se trimite...",
+        fbSuccess: "Mulțumim! Feedbackul dumneavoastră a fost trimis.",
+        fbError: "A apărut o eroare. Vă rugăm să folosiți opțiunea de email de mai jos.",
         fbMailtoBtn: "Sau trimiteți direct din aplicația dumneavoastră de email",
         contactTitle: "Doriți să vedeți cum ar arăta pentru imobilul dumneavoastră?",
         contactSub: "Scrieți-mi un mesaj scurt și putem face o demonstrație de 10 minute.",
         mailBtn: "Trimiteți Email",
         copyMailBtn: "Copiați adresa",
         copyWaBtn: "Copiați numărul",
-        copiedLabel: "Copiat: ",
+        copiedMail: "Adresă copiată!",
+        copiedWa: "Număr copiat!",
         visitsLabel: "Vizite",
         footer: "&copy; 2026 Automatizare Utilități Imobile"
       },
@@ -418,13 +438,17 @@
         fbRatingLbl: "Rating",
         fbMsgLbl: "Comment",
         fbSubmit: "Send feedback",
+        fbSending: "Sending...",
+        fbSuccess: "Thank you! Your feedback has been sent.",
+        fbError: "An error occurred. Please use the email option below.",
         fbMailtoBtn: "Or send directly from your email app",
         contactTitle: "Want to see how it would look for your property?",
         contactSub: "Send me a short message and we can do a 10-minute demo.",
         mailBtn: "Send Email",
         copyMailBtn: "Copy email",
         copyWaBtn: "Copy number",
-        copiedLabel: "Copied: ",
+        copiedMail: "Email copied!",
+        copiedWa: "Number copied!",
         visitsLabel: "Visits",
         footer: "&copy; 2026 Property Utility Automation"
       },
@@ -465,13 +489,17 @@
         fbRatingLbl: "Note",
         fbMsgLbl: "Commentaire",
         fbSubmit: "Envoyer l'avis",
+        fbSending: "Envoi en cours...",
+        fbSuccess: "Merci ! Votre avis a bien été envoyé.",
+        fbError: "Une erreur est survenue. Veuillez utiliser l'option e-mail ci-dessous.",
         fbMailtoBtn: "Ou envoyer directement depuis votre application de messagerie",
         contactTitle: "Envie de voir ce que cela donnerait pour votre immeuble ?",
         contactSub: "Envoyez-moi un court message pour une démonstration de 10 minutes.",
         mailBtn: "Envoyer un Email",
         copyMailBtn: "Copier l'adresse",
         copyWaBtn: "Copier le numéro",
-        copiedLabel: "Copié : ",
+        copiedMail: "Adresse copiée !",
+        copiedWa: "Numéro copié !",
         visitsLabel: "Visites",
         footer: "&copy; 2026 Automatisation Charges Immeubles"
       }
@@ -513,19 +541,34 @@
       document.getElementById("mail-btn").textContent = t.mailBtn;
       document.getElementById("copy-mail-btn").textContent = t.copyMailBtn;
       document.getElementById("copy-wa-btn").textContent = t.copyWaBtn;
-      document.getElementById("mail-status").textContent = "eugene.rosca@gmail.com";
-      document.getElementById("wa-status").textContent = "+41 78 696 49 96";
+      document.getElementById("mail-status").textContent = "";
+      document.getElementById("wa-status").textContent = "";
       document.getElementById("visits-label").textContent = t.visitsLabel + ":";
       document.getElementById("footer-text").innerHTML = t.footer;
+      document.getElementById("fb-result").textContent = "";
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.textContent.toLowerCase() === lang);
       });
     }
 
-    function copyText(text, statusId) {
-      navigator.clipboard.writeText(text).then(() => {
-        document.getElementById(statusId).textContent = translations[currentLang].copiedLabel + text;
+    function openMail() {
+      window.location.href = "mailto:" + atob(_em);
+    }
+
+    function openWa() {
+      window.open("https://wa.me/" + atob(_wa), "_blank");
+    }
+
+    function copyMail() {
+      navigator.clipboard.writeText(atob(_em)).then(() => {
+        document.getElementById("mail-status").textContent = translations[currentLang].copiedMail;
+      });
+    }
+
+    function copyWa() {
+      navigator.clipboard.writeText(atob(_ph)).then(() => {
+        document.getElementById("wa-status").textContent = translations[currentLang].copiedWa;
       });
     }
 
@@ -535,8 +578,43 @@
       const msg = document.getElementById("fb-msg").value.trim() || "";
       const subject = encodeURIComponent(`Feedback site (${rating}) - ${name}`);
       const body = encodeURIComponent(`Nume / Name / Nom: ${name}\nEvaluare / Rating / Note: ${rating}\n\n${msg}`);
-      window.location.href = `mailto:eugene.rosca@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:${atob(_em)}?subject=${subject}&body=${body}`;
     }
+
+    // Submit feedback via Web3Forms
+    document.getElementById("feedback-form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById("fb-submit");
+      const result = document.getElementById("fb-result");
+      const t = translations[currentLang];
+
+      btn.disabled = true;
+      btn.textContent = t.fbSending;
+      result.textContent = "";
+
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: new FormData(form)
+        });
+        const data = await response.json();
+        if (data.success) {
+          result.style.color = "#16a34a";
+          result.textContent = t.fbSuccess;
+          form.reset();
+        } else {
+          result.style.color = "#dc2626";
+          result.textContent = t.fbError;
+        }
+      } catch (err) {
+        result.style.color = "#dc2626";
+        result.textContent = t.fbError;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t.fbSubmit;
+      }
+    });
   </script>
 
 </body>
