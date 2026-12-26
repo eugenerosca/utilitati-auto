@@ -12,7 +12,7 @@
       background: #f9fafb;
       line-height: 1.6;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
     header {
       background: linear-gradient(135deg, #0f172a, #1e3a8a);
       color: #fff;
@@ -23,7 +23,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto 30px;
     }
     .lang-btn {
@@ -41,7 +41,7 @@
       border-color: #22c55e;
     }
     header h1 { font-size: 2rem; margin-bottom: 14px; }
-    header p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 28px; color: #dbeafe; }
+    header p { font-size: 1.1rem; max-width: 720px; margin: 0 auto 28px; color: #dbeafe; }
     .btn {
       display: inline-block;
       background: #22c55e;
@@ -50,6 +50,9 @@
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
     }
     .btn:hover { background: #16a34a; }
     section { padding: 48px 0; }
@@ -58,6 +61,17 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
     }
     .card {
       background: #fff;
@@ -86,11 +100,57 @@
     }
     .wa { background: #25d366; color: #fff; }
     .mail { background: #1e3a8a; color: #fff; }
+
+    /* Feedback form */
+    .feedback-box {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 28px 24px;
+      max-width: 640px;
+      margin: 0 auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .feedback-box p {
+      text-align: center;
+      color: #4b5563;
+      margin-bottom: 20px;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .feedback-box .btn { width: 100%; }
+
     footer {
       text-align: center;
       padding: 24px;
       color: #6b7280;
       font-size: 0.9rem;
+    }
+    .visit-counter {
+      margin-top: 10px;
+      display: inline-block;
+      background: #e5e7eb;
+      color: #1f2937;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
   </style>
 </head>
@@ -103,180 +163,243 @@
       <button class="lang-btn" onclick="setLang('fr')">FR</button>
     </div>
     <div class="container">
-      <h1 id="hero-title">Administrează utilitățile imobilului fără introdus manual</h1>
+      <h1 id="hero-title">Administrați utilitățile imobilului fără introdus manual</h1>
       <p id="hero-sub">
-        Soluție automatizată pe Google Sheets pentru proprietari și administratori de imobile cu 5–30 de unități:
-        citire automată din poze și PDF-uri, verificare erori și raport clar pentru chiriași.
+        Soluție automatizată pentru proprietari și administratori de imobile.<br>
+        Verificarea indecșilor, pentru a elimina erorile înainte de transmiterea către furnizori.<br>
+        Citirea facturilor, notificări prin email către chiriași și avizier digital.
       </p>
-      <a href="#contact" class="btn" id="hero-cta">Cere un demo rapid</a>
+      <a href="#contact" class="btn" id="hero-cta">Solicitați un demo rapid</a>
     </div>
   </header>
 
   <main class="container">
 
     <section>
-      <h2 id="steps-title">Cum funcționează (în 3 pași simpli)</h2>
-      <div class="grid">
+      <h2 id="steps-title">Cum funcționează (în 4 pași simpli)</h2>
+      <div class="grid-4">
         <div class="card">
-          <h3 id="s1-title">1. Primești poza și factura</h3>
-          <p id="s1-desc">Păstrezi poza cu indecșii (scrise de mână sau tipărite) și PDF-ul facturii de la furnizor.</p>
+          <h3 id="s1-title">1. Indecși analizați</h3>
+          <p id="s1-desc">Sistemul extrage valorile din poza sau PDF-ul cu indecșii (scriși de mână sau tipăriți), compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.</p>
         </div>
         <div class="card">
-          <h3 id="s2-title">2. Citire & verificare automată</h3>
-          <p id="s2-desc">Sistemul extrage valorile, compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.</p>
+          <h3 id="s2-title">2. Primiți facturile</h3>
+          <p id="s2-desc">Păstrați facturile de la furnizor (apă, electricitate, gaze, salubritate).</p>
         </div>
         <div class="card">
-          <h3 id="s3-title">3. Google Sheets actualizat</h3>
-          <p id="s3-desc">Tabelul se completează automat (cu arhivă locală CSV) și poate fi deschis de chiriași direct din link, fără cont Google.</p>
+          <h3 id="s3-title">3. Citire</h3>
+          <p id="s3-desc">Sistemul extrage valorile din facturi și trimite notificări chiriașilor.</p>
+        </div>
+        <div class="card">
+          <h3 id="s4-title">4. Avizier actualizat</h3>
+          <p id="s4-desc">Tabelul se completează automat și poate fi deschis de chiriași direct din link.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2 id="plans-title">Alege varianta potrivită pentru tine</h2>
+      <h2 id="plans-title">Alegeți varianta potrivită</h2>
       <div class="grid">
         <div class="card">
           <h3 id="p1-title">Pachetul 1 — Instalare „la cheie”</h3>
           <div class="price" id="p1-price">250 € <small>(o singură dată)</small></div>
           <ul id="p1-list">
-            <li>Scripturi adaptate pe contoarele imobilului tău</li>
-            <li>Google Sheet configurat și gata de folosit</li>
-            <li>Cheie API și acces configurate pe contul tău</li>
-            <li>Instalare pe laptop + 30 min instructaj</li>
+            <li>Scripturi adaptate pentru imobilul dumneavoastră.</li>
+            <li>Avizier configurat și gata de folosit.</li>
+            <li>Acces configurat pe contul dumneavoastră.</li>
+            <li>Instalare + instructaj.</li>
           </ul>
         </div>
         <div class="card">
           <h3 id="p2-title">Pachetul 2 — Administrare lunară</h3>
           <div class="price" id="p2-price">30 € <small>/ lună</small></div>
           <ul id="p2-list">
-            <li>Nu instalezi nimic și nu îți bați capul cu tehnic</li>
-            <li>Îmi trimiți lunar poza cu indecșii și factura PDF</li>
-            <li>Îți actualizez și verific Google Sheet-ul gata formatat</li>
-            <li>Primești raportul cu eventualele alerte de consum</li>
+            <li>Nu instalați nimic și nu vă bateți capul cu partea tehnică.</li>
+            <li>Ne trimiteți lunar poza cu indecșii și facturile PDF.</li>
+            <li>Vă actualizăm și verificăm avizierul gata formatat.</li>
+            <li>Primiți raportul cu eventualele alerte de consum.</li>
           </ul>
         </div>
       </div>
     </section>
 
+    <section id="feedback">
+      <div class="feedback-box">
+        <h2 id="fb-title">Feedback & Comentarii</h2>
+        <p id="fb-sub">Ați testat serviciul sau aveți o sugestie? Lăsați un mesaj scurt.</p>
+        <form onsubmit="sendFeedback(event)">
+          <div class="form-group">
+            <label for="fb-name" id="fb-name-lbl">Numele dumneavoastră</label>
+            <input type="text" id="fb-name" required>
+          </div>
+          <div class="form-group">
+            <label for="fb-rating" id="fb-rating-lbl">Evaluare</label>
+            <select id="fb-rating">
+              <option value="5/5">★★★★★ (5/5)</option>
+              <option value="4/5">★★★★☆ (4/5)</option>
+              <option value="3/5">★★★☆☆ (3/5)</option>
+              <option value="2/5">★★☆☆☆ (2/5)</option>
+              <option value="1/5">★☆☆☆☆ (1/5)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fb-msg" id="fb-msg-lbl">Comentariu</label>
+            <textarea id="fb-msg" required></textarea>
+          </div>
+          <button type="submit" class="btn" id="fb-submit">Trimite feedback</button>
+        </form>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="contact">
-        <h2 id="contact-title">Vrei să vezi cum ar arăta pentru imobilul tău?</h2>
-        <p id="contact-sub">Scrie-mi un mesaj scurt și putem face o demonstrație de 10 minute.</p>
+        <h2 id="contact-title">Doriți să vedeți cum ar arăta pentru imobilul dumneavoastră?</h2>
+        <p id="contact-sub">Scrieți-mi un mesaj scurt și putem face o demonstrație de 10 minute.</p>
         <div class="contact-links">
           <a href="https://wa.me/41786964996" class="wa" target="_blank">WhatsApp</a>
-          <a href="mailto:eugene.rosca@gmail.com" class="mail" id="mail-btn">Trimite Email</a>
+          <a href="mailto:eugene.rosca@gmail.com" class="mail" id="mail-btn">Trimiteți Email</a>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer id="footer-text">
-    &copy; 2026 Automatizare Utilități Imobile
+  <footer>
+    <div id="footer-text">&copy; 2026 Automatizare Utilități Imobile</div>
+    <div class="visit-counter">
+      <span id="visits-label">Vizite:</span> <span id="visit-count">...</span>
+    </div>
   </footer>
 
   <script>
     const translations = {
       ro: {
         title: "Automatizare Utilități & Indecși | Pentru Mici Imobile",
-        heroTitle: "Administrează utilitățile imobilului fără introdus manual",
-        heroSub: "Soluție automatizată pe Google Sheets pentru proprietari și administratori de imobile cu 5–30 de unități: citire automată din poze și PDF-uri, verificare erori și raport clar pentru chiriași.",
-        heroCta: "Cere un demo rapid",
-        stepsTitle: "Cum funcționează (în 3 pași simpli)",
-        s1Title: "1. Primești poza și factura",
-        s1Desc: "Păstrezi poza cu indecșii (scrise de mână sau tipărite) și PDF-ul facturii de la furnizor.",
-        s2Title: "2. Citire & verificare automată",
-        s2Desc: "Sistemul extrage valorile, compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.",
-        s3Title: "3. Google Sheets actualizat",
-        s3Desc: "Tabelul se completează automat (cu arhivă locală CSV) și poate fi deschis de chiriași direct din link, fără cont Google.",
-        plansTitle: "Alege varianta potrivită pentru tine",
+        heroTitle: "Administrați utilitățile imobilului fără introdus manual",
+        heroSub: "Soluție automatizată pentru proprietari și administratori de imobile.<br>Verificarea indecșilor, pentru a elimina erorile înainte de transmiterea către furnizori.<br>Citirea facturilor, notificări prin email către chiriași și avizier digital.",
+        heroCta: "Solicitați un demo rapid",
+        stepsTitle: "Cum funcționează (în 4 pași simpli)",
+        s1Title: "1. Indecși analizați",
+        s1Desc: "Sistemul extrage valorile din poza sau PDF-ul cu indecșii (scriși de mână sau tipăriți), compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.",
+        s2Title: "2. Primiți facturile",
+        s2Desc: "Păstrați facturile de la furnizor (apă, electricitate, gaze, salubritate).",
+        s3Title: "3. Citire",
+        s3Desc: "Sistemul extrage valorile din facturi și trimite notificări chiriașilor.",
+        s4Title: "4. Avizier actualizat",
+        s4Desc: "Tabelul se completează automat și poate fi deschis de chiriași direct din link.",
+        plansTitle: "Alegeți varianta potrivită",
         p1Title: "Pachetul 1 — Instalare „la cheie”",
         p1Price: '250 € <small>(o singură dată)</small>',
         p1List: [
-          "Scripturi adaptate pe contoarele imobilului tău",
-          "Google Sheet configurat și gata de folosit",
-          "Cheie API și acces configurate pe contul tău",
-          "Instalare pe laptop + 30 min instructaj"
+          "Scripturi adaptate pentru imobilul dumneavoastră.",
+          "Avizier configurat și gata de folosit.",
+          "Acces configurat pe contul dumneavoastră.",
+          "Instalare + instructaj."
         ],
         p2Title: "Pachetul 2 — Administrare lunară",
         p2Price: '30 € <small>/ lună</small>',
         p2List: [
-          "Nu instalezi nimic și nu îți bați capul cu tehnic",
-          "Îmi trimiți lunar poza cu indecșii și factura PDF",
-          "Îți actualizez și verific Google Sheet-ul gata formatat",
-          "Primești raportul cu eventualele alerte de consum"
+          "Nu instalați nimic și nu vă bateți capul cu partea tehnică.",
+          "Ne trimiteți lunar poza cu indecșii și facturile PDF.",
+          "Vă actualizăm și verificăm avizierul gata formatat.",
+          "Primiți raportul cu eventualele alerte de consum."
         ],
-        contactTitle: "Vrei să vezi cum ar arăta pentru imobilul tău?",
-        contactSub: "Scrie-mi un mesaj scurt și putem face o demonstrație de 10 minute.",
-        mailBtn: "Trimite Email",
+        fbTitle: "Feedback & Comentarii",
+        fbSub: "Ați testat serviciul sau aveți o sugestie? Lăsați un mesaj scurt.",
+        fbNameLbl: "Numele dumneavoastră",
+        fbRatingLbl: "Evaluare",
+        fbMsgLbl: "Comentariu",
+        fbSubmit: "Trimite feedback",
+        contactTitle: "Doriți să vedeți cum ar arăta pentru imobilul dumneavoastră?",
+        contactSub: "Scrieți-mi un mesaj scurt și putem face o demonstrație de 10 minute.",
+        mailBtn: "Trimiteți Email",
+        visitsLabel: "Vizite:",
         footer: "&copy; 2026 Automatizare Utilități Imobile"
       },
       en: {
         title: "Utility & Meter Automation | For Small Properties",
         heroTitle: "Manage building utilities without manual data entry",
-        heroSub: "Automated Google Sheets solution for landlords and property managers with 5–30 units: automatic reading from photos and PDFs, error checking, and clear reports for tenants.",
+        heroSub: "Automated solution for landlords and property managers.<br>Meter reading verification to eliminate errors before submitting to suppliers.<br>Invoice reading, email notifications to tenants, and a digital notice board.",
         heroCta: "Request a quick demo",
-        stepsTitle: "How it works (in 3 simple steps)",
-        s1Title: "1. Receive the photo and bill",
-        s1Desc: "Keep the photo of the meter readings (handwritten or printed) and the utility supplier's PDF invoice.",
-        s2Title: "2. Automatic reading & checks",
-        s2Desc: "The system extracts values, compares them with previous months, and immediately flags any drop or unusual consumption.",
-        s3Title: "3. Updated Google Sheets",
-        s3Desc: "The spreadsheet updates automatically (with a local CSV archive) and tenants can view it via link, no Google account needed.",
+        stepsTitle: "How it works (in 4 simple steps)",
+        s1Title: "1. Meter readings analyzed",
+        s1Desc: "The system extracts values from the photo or PDF of the meter readings (handwritten or printed), compares them with previous months, and immediately flags any drop or unusual consumption.",
+        s2Title: "2. Receive the bills",
+        s2Desc: "Keep the supplier invoices (water, electricity, gas, waste collection).",
+        s3Title: "3. Automatic reading",
+        s3Desc: "The system extracts values from the invoices and sends notifications to tenants.",
+        s4Title: "4. Updated notice board",
+        s4Desc: "The spreadsheet updates automatically and tenants can open it directly via link.",
         plansTitle: "Choose the option that fits you",
         p1Title: "Package 1 — Turnkey setup",
         p1Price: '250 € <small>(one-time)</small>',
         p1List: [
-          "Scripts tailored to your building's meters",
-          "Google Sheet configured and ready to use",
-          "API key and access set up on your own account",
-          "Laptop installation + 30 min walkthrough"
+          "Scripts tailored to your property.",
+          "Notice board configured and ready to use.",
+          "Access set up on your own account.",
+          "Installation + walkthrough."
         ],
         p2Title: "Package 2 — Monthly management",
         p2Price: '30 € <small>/ month</small>',
         p2List: [
-          "Nothing to install and no technical hassle",
-          "Send me the meter photo and PDF invoice each month",
-          "I update and verify your formatted Google Sheet",
-          "You receive the report with any consumption alerts"
+          "Nothing to install and no technical hassle.",
+          "Send us the meter readings photo and PDF invoices each month.",
+          "We update and verify your formatted notice board.",
+          "You receive the report with any consumption alerts."
         ],
+        fbTitle: "Feedback & Comments",
+        fbSub: "Tried the service or have a suggestion? Leave a short message.",
+        fbNameLbl: "Your name",
+        fbRatingLbl: "Rating",
+        fbMsgLbl: "Comment",
+        fbSubmit: "Send feedback",
         contactTitle: "Want to see how it would look for your property?",
         contactSub: "Send me a short message and we can do a 10-minute demo.",
         mailBtn: "Send Email",
+        visitsLabel: "Visits:",
         footer: "&copy; 2026 Property Utility Automation"
       },
       fr: {
         title: "Automatisation Charges & Relevés | Petits Immeubles",
         heroTitle: "Gérez les charges de votre immeuble sans saisie manuelle",
-        heroSub: "Solution automatisée sur Google Sheets pour propriétaires et gestionnaires (5 à 30 lots) : lecture automatique de photos et PDF, détection d'erreurs et suivi clair pour les locataires.",
+        heroSub: "Solution automatisée pour propriétaires et gestionnaires d'immeubles.<br>Vérification des index pour éliminer les erreurs avant l'envoi aux fournisseurs.<br>Lecture des factures, notifications par e-mail aux locataires et tableau d'affichage numérique.",
         heroCta: "Demander une démo rapide",
-        stepsTitle: "Comment ça marche (en 3 étapes simples)",
-        s1Title: "1. Vous recevez la photo et la facture",
-        s1Desc: "Conservez la photo des relevés (manuscrits ou imprimés) et la facture PDF du fournisseur.",
-        s2Title: "2. Lecture & vérification automatiques",
-        s2Desc: "Le système extrait les valeurs, compare avec les mois précédents et signale toute baisse d'index ou surconsommation.",
-        s3Title: "3. Google Sheets mis à jour",
-        s3Desc: "Le tableau se met à jour automatiquement (avec archive locale CSV) et reste visible par les locataires via un simple lien, sans compte Google.",
+        stepsTitle: "Comment ça marche (en 4 étapes simples)",
+        s1Title: "1. Index analysés",
+        s1Desc: "Le système extrait les valeurs de la photo ou du PDF des relevés (manuscrits ou imprimés), compare avec les mois précédents et signale immédiatement toute baisse d'index ou consommation inhabituelle.",
+        s2Title: "2. Vous recevez les factures",
+        s2Desc: "Conservez les factures du fournisseur (eau, électricité, gaz, déchets).",
+        s3Title: "3. Lecture automatique",
+        s3Desc: "Le système extrait les valeurs des factures et envoie des notifications aux locataires.",
+        s4Title: "4. Tableau mis à jour",
+        s4Desc: "Le tableau se met à jour automatiquement et peut être ouvert par les locataires via un simple lien.",
         plansTitle: "Choisissez la formule qui vous convient",
         p1Title: "Pack 1 — Installation « clé en main »",
         p1Price: '250 € <small>(paiement unique)</small>',
         p1List: [
-          "Scripts adaptés aux compteurs de votre immeuble",
-          "Google Sheet configuré et prêt à l'emploi",
-          "Clé API et accès configurés sur votre propre compte",
-          "Installation sur ordinateur + 30 min de formation"
+          "Scripts adaptés à votre immeuble.",
+          "Tableau d'affichage configuré et prêt à l'emploi.",
+          "Accès configuré sur votre propre compte.",
+          "Installation + formation."
         ],
         p2Title: "Pack 2 — Gestion mensuelle",
         p2Price: '30 € <small>/ mois</small>',
         p2List: [
-          "Rien à installer, aucun souci technique",
-          "Vous m'envoyez chaque mois la photo et la facture PDF",
-          "Je mets à jour et vérifie votre Google Sheet formaté",
-          "Vous recevez le rapport avec les alertes éventuelles"
+          "Rien à installer, aucun souci technique.",
+          "Vous nous envoyez chaque mois la photo des index et les factures PDF.",
+          "Nous mettons à jour et vérifions votre tableau d'affichage formaté.",
+          "Vous recevez le rapport avec les alertes de consommation éventuelles."
         ],
+        fbTitle: "Avis & Commentaires",
+        fbSub: "Vous avez testé le service ou avez une suggestion ? Laissez un court message.",
+        fbNameLbl: "Votre nom",
+        fbRatingLbl: "Note",
+        fbMsgLbl: "Commentaire",
+        fbSubmit: "Envoyer l'avis",
         contactTitle: "Envie de voir ce que cela donnerait pour votre immeuble ?",
         contactSub: "Envoyez-moi un court message pour une démonstration de 10 minutes.",
         mailBtn: "Envoyer un Email",
+        visitsLabel: "Visites :",
         footer: "&copy; 2026 Automatisation Charges Immeubles"
       }
     };
@@ -286,7 +409,7 @@
       document.documentElement.lang = lang;
       document.title = t.title;
       document.getElementById("hero-title").textContent = t.heroTitle;
-      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("hero-sub").innerHTML = t.heroSub;
       document.getElementById("hero-cta").textContent = t.heroCta;
       document.getElementById("steps-title").textContent = t.stepsTitle;
       document.getElementById("s1-title").textContent = t.s1Title;
@@ -295,6 +418,8 @@
       document.getElementById("s2-desc").textContent = t.s2Desc;
       document.getElementById("s3-title").textContent = t.s3Title;
       document.getElementById("s3-desc").textContent = t.s3Desc;
+      document.getElementById("s4-title").textContent = t.s4Title;
+      document.getElementById("s4-desc").textContent = t.s4Desc;
       document.getElementById("plans-title").textContent = t.plansTitle;
       document.getElementById("p1-title").textContent = t.p1Title;
       document.getElementById("p1-price").innerHTML = t.p1Price;
@@ -302,15 +427,42 @@
       document.getElementById("p2-title").textContent = t.p2Title;
       document.getElementById("p2-price").innerHTML = t.p2Price;
       document.getElementById("p2-list").innerHTML = t.p2List.map(i => `<li>${i}</li>`).join("");
+      document.getElementById("fb-title").textContent = t.fbTitle;
+      document.getElementById("fb-sub").textContent = t.fbSub;
+      document.getElementById("fb-name-lbl").textContent = t.fbNameLbl;
+      document.getElementById("fb-rating-lbl").textContent = t.fbRatingLbl;
+      document.getElementById("fb-msg-lbl").textContent = t.fbMsgLbl;
+      document.getElementById("fb-submit").textContent = t.fbSubmit;
       document.getElementById("contact-title").textContent = t.contactTitle;
       document.getElementById("contact-sub").textContent = t.contactSub;
       document.getElementById("mail-btn").textContent = t.mailBtn;
+      document.getElementById("visits-label").textContent = t.visitsLabel;
       document.getElementById("footer-text").innerHTML = t.footer;
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.textContent.toLowerCase() === lang);
       });
     }
+
+    function sendFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById("fb-name").value.trim();
+      const rating = document.getElementById("fb-rating").value;
+      const msg = document.getElementById("fb-msg").value.trim();
+      const subject = encodeURIComponent(`Feedback site (${rating}) - ${name}`);
+      const body = encodeURIComponent(`Nom / Nume: ${name}\nNote / Evaluare: ${rating}\n\n${msg}`);
+      window.location.href = `mailto:eugene.rosca@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // Compteur de visites
+    fetch("https://api.counterapi.dev/v1/eugenerosca-utilitati-auto/visits/up")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("visit-count").textContent = data.count;
+      })
+      .catch(() => {
+        document.getElementById("visit-count").textContent = "—";
+      });
   </script>
 
 </body>
