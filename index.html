@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Automatizare Utilități & Indecși | Pentru Mici Imobile</title>
+  <title>Automatizare Utilități & Indexuri | Pentru Mici Imobile</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -90,16 +90,45 @@
       padding: 36px 24px;
       text-align: center;
     }
-    .contact-links a {
+    .contact-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .contact-item {
+      background: #fff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 16px 20px;
+      min-width: 240px;
+    }
+    .contact-links a,
+    .contact-links button {
       display: inline-block;
-      margin: 10px 8px 0;
-      padding: 10px 20px;
+      margin: 6px 4px 0;
+      padding: 10px 18px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
     }
     .wa { background: #25d366; color: #fff; }
     .mail { background: #1e3a8a; color: #fff; }
+    .copy-btn {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+    .copy-btn:hover { background: #d1d5db; }
+    .copy-note {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #4b5563;
+      min-height: 20px;
+    }
 
     /* Feedback form */
     .feedback-box {
@@ -135,6 +164,21 @@
     }
     .form-group textarea { resize: vertical; min-height: 100px; }
     .feedback-box .btn { width: 100%; }
+    .fb-alt {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+    .fb-alt button {
+      background: none;
+      border: none;
+      color: #1e3a8a;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+      padding: 0;
+    }
 
     footer {
       text-align: center;
@@ -143,14 +187,11 @@
       font-size: 0.9rem;
     }
     .visit-counter {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
       margin-top: 10px;
-      display: inline-block;
-      background: #e5e7eb;
-      color: #1f2937;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
     }
   </style>
 </head>
@@ -166,7 +207,7 @@
       <h1 id="hero-title">Administrați utilitățile imobilului fără introdus manual</h1>
       <p id="hero-sub">
         Soluție automatizată pentru proprietari și administratori de imobile.<br>
-        Verificarea indecșilor, pentru a elimina erorile înainte de transmiterea către furnizori.<br>
+        Verificarea indexurilor, pentru a elimina erorile înainte de transmiterea către furnizori.<br>
         Citirea facturilor, notificări prin email către chiriași și avizier digital.
       </p>
       <a href="#contact" class="btn" id="hero-cta">Solicitați un demo rapid</a>
@@ -179,8 +220,8 @@
       <h2 id="steps-title">Cum funcționează (în 4 pași simpli)</h2>
       <div class="grid-4">
         <div class="card">
-          <h3 id="s1-title">1. Indecși analizați</h3>
-          <p id="s1-desc">Sistemul extrage valorile din poza sau PDF-ul cu indecșii (scriși de mână sau tipăriți), compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.</p>
+          <h3 id="s1-title">1. Indexurile analizate</h3>
+          <p id="s1-desc">Sistemul extrage valorile din poza sau PDF-ul cu indexurile (scrise de mână sau tipărite), compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.</p>
         </div>
         <div class="card">
           <h3 id="s2-title">2. Primiți facturile</h3>
@@ -215,7 +256,7 @@
           <div class="price" id="p2-price">30 € <small>/ lună</small></div>
           <ul id="p2-list">
             <li>Nu instalați nimic și nu vă bateți capul cu partea tehnică.</li>
-            <li>Ne trimiteți lunar poza cu indecșii și facturile PDF.</li>
+            <li>Ne trimiteți lunar poza cu indexurile și facturile PDF.</li>
             <li>Vă actualizăm și verificăm avizierul gata formatat.</li>
             <li>Primiți raportul cu eventualele alerte de consum.</li>
           </ul>
@@ -227,14 +268,17 @@
       <div class="feedback-box">
         <h2 id="fb-title">Feedback & Comentarii</h2>
         <p id="fb-sub">Ați testat serviciul sau aveți o sugestie? Lăsați un mesaj scurt.</p>
-        <form onsubmit="sendFeedback(event)">
+        <form action="https://formsubmit.co/eugene.rosca@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Feedback nou - utilitati-auto">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://eugenerosca.github.io/utilitati-auto/#feedback">
           <div class="form-group">
             <label for="fb-name" id="fb-name-lbl">Numele dumneavoastră</label>
-            <input type="text" id="fb-name" required>
+            <input type="text" id="fb-name" name="Nume" required>
           </div>
           <div class="form-group">
             <label for="fb-rating" id="fb-rating-lbl">Evaluare</label>
-            <select id="fb-rating">
+            <select id="fb-rating" name="Evaluare">
               <option value="5/5">★★★★★ (5/5)</option>
               <option value="4/5">★★★★☆ (4/5)</option>
               <option value="3/5">★★★☆☆ (3/5)</option>
@@ -244,10 +288,13 @@
           </div>
           <div class="form-group">
             <label for="fb-msg" id="fb-msg-lbl">Comentariu</label>
-            <textarea id="fb-msg" required></textarea>
+            <textarea id="fb-msg" name="Comentariu" required></textarea>
           </div>
           <button type="submit" class="btn" id="fb-submit">Trimite feedback</button>
         </form>
+        <div class="fb-alt">
+          <button type="button" id="fb-mailto-btn" onclick="sendFeedbackMailto()">Sau trimiteți direct din aplicația dumneavoastră de email</button>
+        </div>
       </div>
     </section>
 
@@ -255,9 +302,21 @@
       <div class="contact">
         <h2 id="contact-title">Doriți să vedeți cum ar arăta pentru imobilul dumneavoastră?</h2>
         <p id="contact-sub">Scrieți-mi un mesaj scurt și putem face o demonstrație de 10 minute.</p>
-        <div class="contact-links">
-          <a href="https://wa.me/41786964996" class="wa" target="_blank">WhatsApp</a>
-          <a href="mailto:eugene.rosca@gmail.com" class="mail" id="mail-btn">Trimiteți Email</a>
+        <div class="contact-group">
+          <div class="contact-item">
+            <div class="contact-links">
+              <a href="https://wa.me/41786964996" class="wa" target="_blank">WhatsApp</a>
+              <button type="button" class="copy-btn" id="copy-wa-btn" onclick="copyText('+41 78 696 49 96', 'wa-status')">Copiați numărul</button>
+            </div>
+            <div class="copy-note" id="wa-status">+41 78 696 49 96</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-links">
+              <a href="mailto:eugene.rosca@gmail.com" class="mail" id="mail-btn">Trimiteți Email</a>
+              <button type="button" class="copy-btn" id="copy-mail-btn" onclick="copyText('eugene.rosca@gmail.com', 'mail-status')">Copiați adresa</button>
+            </div>
+            <div class="copy-note" id="mail-status">eugene.rosca@gmail.com</div>
+          </div>
         </div>
       </div>
     </section>
@@ -267,20 +326,22 @@
   <footer>
     <div id="footer-text">&copy; 2026 Automatizare Utilități Imobile</div>
     <div class="visit-counter">
-      <span id="visits-label">Vizite:</span> <span id="visit-count">...</span>
+      <span id="visits-label" style="font-weight:600; color:#1f2937;">Vizite:</span>
+      <img id="visit-badge" src="https://hits.sh/eugenerosca.github.io/utilitati-auto.svg?label=%20&color=1e3a8a&labelColor=0f172a" alt="Vizite">
     </div>
   </footer>
 
   <script>
+    let currentLang = 'ro';
     const translations = {
       ro: {
-        title: "Automatizare Utilități & Indecși | Pentru Mici Imobile",
+        title: "Automatizare Utilități & Indexuri | Pentru Mici Imobile",
         heroTitle: "Administrați utilitățile imobilului fără introdus manual",
-        heroSub: "Soluție automatizată pentru proprietari și administratori de imobile.<br>Verificarea indecșilor, pentru a elimina erorile înainte de transmiterea către furnizori.<br>Citirea facturilor, notificări prin email către chiriași și avizier digital.",
+        heroSub: "Soluție automatizată pentru proprietari și administratori de imobile.<br>Verificarea indexurilor, pentru a elimina erorile înainte de transmiterea către furnizori.<br>Citirea facturilor, notificări prin email către chiriași și avizier digital.",
         heroCta: "Solicitați un demo rapid",
         stepsTitle: "Cum funcționează (în 4 pași simpli)",
-        s1Title: "1. Indecși analizați",
-        s1Desc: "Sistemul extrage valorile din poza sau PDF-ul cu indecșii (scriși de mână sau tipăriți), compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.",
+        s1Title: "1. Indexurile analizate",
+        s1Desc: "Sistemul extrage valorile din poza sau PDF-ul cu indexurile (scrise de mână sau tipărite), compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.",
         s2Title: "2. Primiți facturile",
         s2Desc: "Păstrați facturile de la furnizor (apă, electricitate, gaze, salubritate).",
         s3Title: "3. Citire",
@@ -300,7 +361,7 @@
         p2Price: '30 € <small>/ lună</small>',
         p2List: [
           "Nu instalați nimic și nu vă bateți capul cu partea tehnică.",
-          "Ne trimiteți lunar poza cu indecșii și facturile PDF.",
+          "Ne trimiteți lunar poza cu indexurile și facturile PDF.",
           "Vă actualizăm și verificăm avizierul gata formatat.",
           "Primiți raportul cu eventualele alerte de consum."
         ],
@@ -310,10 +371,14 @@
         fbRatingLbl: "Evaluare",
         fbMsgLbl: "Comentariu",
         fbSubmit: "Trimite feedback",
+        fbMailtoBtn: "Sau trimiteți direct din aplicația dumneavoastră de email",
         contactTitle: "Doriți să vedeți cum ar arăta pentru imobilul dumneavoastră?",
         contactSub: "Scrieți-mi un mesaj scurt și putem face o demonstrație de 10 minute.",
         mailBtn: "Trimiteți Email",
-        visitsLabel: "Vizite:",
+        copyMailBtn: "Copiați adresa",
+        copyWaBtn: "Copiați numărul",
+        copiedLabel: "Copiat: ",
+        visitsLabel: "Vizite",
         footer: "&copy; 2026 Automatizare Utilități Imobile"
       },
       en: {
@@ -353,10 +418,14 @@
         fbRatingLbl: "Rating",
         fbMsgLbl: "Comment",
         fbSubmit: "Send feedback",
+        fbMailtoBtn: "Or send directly from your email app",
         contactTitle: "Want to see how it would look for your property?",
         contactSub: "Send me a short message and we can do a 10-minute demo.",
         mailBtn: "Send Email",
-        visitsLabel: "Visits:",
+        copyMailBtn: "Copy email",
+        copyWaBtn: "Copy number",
+        copiedLabel: "Copied: ",
+        visitsLabel: "Visits",
         footer: "&copy; 2026 Property Utility Automation"
       },
       fr: {
@@ -396,15 +465,20 @@
         fbRatingLbl: "Note",
         fbMsgLbl: "Commentaire",
         fbSubmit: "Envoyer l'avis",
+        fbMailtoBtn: "Ou envoyer directement depuis votre application de messagerie",
         contactTitle: "Envie de voir ce que cela donnerait pour votre immeuble ?",
         contactSub: "Envoyez-moi un court message pour une démonstration de 10 minutes.",
         mailBtn: "Envoyer un Email",
-        visitsLabel: "Visites :",
+        copyMailBtn: "Copier l'adresse",
+        copyWaBtn: "Copier le numéro",
+        copiedLabel: "Copié : ",
+        visitsLabel: "Visites",
         footer: "&copy; 2026 Automatisation Charges Immeubles"
       }
     };
 
     function setLang(lang) {
+      currentLang = lang;
       const t = translations[lang];
       document.documentElement.lang = lang;
       document.title = t.title;
@@ -433,10 +507,15 @@
       document.getElementById("fb-rating-lbl").textContent = t.fbRatingLbl;
       document.getElementById("fb-msg-lbl").textContent = t.fbMsgLbl;
       document.getElementById("fb-submit").textContent = t.fbSubmit;
+      document.getElementById("fb-mailto-btn").textContent = t.fbMailtoBtn;
       document.getElementById("contact-title").textContent = t.contactTitle;
       document.getElementById("contact-sub").textContent = t.contactSub;
       document.getElementById("mail-btn").textContent = t.mailBtn;
-      document.getElementById("visits-label").textContent = t.visitsLabel;
+      document.getElementById("copy-mail-btn").textContent = t.copyMailBtn;
+      document.getElementById("copy-wa-btn").textContent = t.copyWaBtn;
+      document.getElementById("mail-status").textContent = "eugene.rosca@gmail.com";
+      document.getElementById("wa-status").textContent = "+41 78 696 49 96";
+      document.getElementById("visits-label").textContent = t.visitsLabel + ":";
       document.getElementById("footer-text").innerHTML = t.footer;
 
       document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -444,25 +523,20 @@
       });
     }
 
-    function sendFeedback(e) {
-      e.preventDefault();
-      const name = document.getElementById("fb-name").value.trim();
-      const rating = document.getElementById("fb-rating").value;
-      const msg = document.getElementById("fb-msg").value.trim();
-      const subject = encodeURIComponent(`Feedback site (${rating}) - ${name}`);
-      const body = encodeURIComponent(`Nom / Nume: ${name}\nNote / Evaluare: ${rating}\n\n${msg}`);
-      window.location.href = `mailto:eugene.rosca@gmail.com?subject=${subject}&body=${body}`;
+    function copyText(text, statusId) {
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById(statusId).textContent = translations[currentLang].copiedLabel + text;
+      });
     }
 
-    // Compteur de visites
-    fetch("https://api.counterapi.dev/v1/eugenerosca-utilitati-auto/visits/up")
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById("visit-count").textContent = data.count;
-      })
-      .catch(() => {
-        document.getElementById("visit-count").textContent = "—";
-      });
+    function sendFeedbackMailto() {
+      const name = document.getElementById("fb-name").value.trim() || "—";
+      const rating = document.getElementById("fb-rating").value;
+      const msg = document.getElementById("fb-msg").value.trim() || "";
+      const subject = encodeURIComponent(`Feedback site (${rating}) - ${name}`);
+      const body = encodeURIComponent(`Nume / Name / Nom: ${name}\nEvaluare / Rating / Note: ${rating}\n\n${msg}`);
+      window.location.href = `mailto:eugene.rosca@gmail.com?subject=${subject}&body=${body}`;
+    }
   </script>
 
 </body>
