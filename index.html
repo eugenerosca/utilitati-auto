@@ -85,6 +85,82 @@
     .price { font-size: 1.4rem; font-weight: 700; color: #0f172a; margin: 12px 0; }
     ul { padding-left: 18px; margin-top: 8px; }
     li { margin-bottom: 6px; }
+
+    /* Linkuri clicabile pentru poze exemplu */
+    .img-link {
+      color: #1e40af;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .img-link:hover {
+      color: #16a34a;
+      text-decoration-style: solid;
+    }
+    .steps-hint {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #6b7280;
+      margin-top: -18px;
+      margin-bottom: 22px;
+    }
+
+    /* Lightbox (popup) */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 12px 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+    .lightbox-content img {
+      max-width: 86vw;
+      max-height: 76vh;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .lightbox-caption {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: #374151;
+      font-weight: 500;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #ef4444;
+      color: #fff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .lightbox-close:hover { background: #dc2626; }
+
     .contact {
       background: #eff6ff;
       border-radius: 12px;
@@ -227,22 +303,23 @@
 
     <section>
       <h2 id="steps-title">Cum funcționează (în 4 pași simpli)</h2>
+      <p class="steps-hint" id="steps-hint">Apăsați pe cuvintele subliniate pentru a vedea exemple reale.</p>
       <div class="grid-4">
         <div class="card">
           <h3 id="s1-title">1. Indexurile analizate</h3>
-          <p id="s1-desc">Sistemul extrage valorile din poza sau PDF-ul cu indexurile (scrise de mână sau tipărite), compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.</p>
+          <p id="s1-desc">Sistemul extrage valorile din <span class="img-link" onclick="openImg('img/contor.jpg', 'contor')">poza</span> sau PDF-ul cu <span class="img-link" onclick="openImg('img/indexuri-mana.jpg', 'indexuriMana')">indexurile (scrise de mână</span> sau tipărite), compară cu lunile anterioare și generează <span class="img-link" onclick="openImg('img/raport-erori.jpg', 'raportErori')">raportul</span> semnalând imediat orice index scăzut sau consum neobișnuit.</p>
         </div>
         <div class="card">
           <h3 id="s2-title">2. Primiți facturile</h3>
-          <p id="s2-desc">Păstrați facturile de la furnizor (apă, electricitate, gaze, salubritate).</p>
+          <p id="s2-desc">Păstrați facturile de la furnizor (<span class="img-link" onclick="openImg('img/factura-apa.jpg', 'facturaApa')">apă</span>, <span class="img-link" onclick="openImg('img/factura-electricitate.jpg', 'facturaEl')">electricitate</span>, gaze, salubritate).</p>
         </div>
         <div class="card">
-          <h3 id="s3-title">3. Citire</h3>
-          <p id="s3-desc">Sistemul extrage valorile din facturi și trimite notificări chiriașilor.</p>
+          <h3 id="s3-title">3. Citire automată</h3>
+          <p id="s3-desc">Sistemul extrage valorile din facturi și trimite notificări chiriașilor (<span class="img-link" onclick="openImg('img/email-global.jpg', 'emailGlobal')">email global</span> sau <span class="img-link" onclick="openImg('img/email-personalizat.jpg', 'emailPers')">email personalizat</span>).</p>
         </div>
         <div class="card">
           <h3 id="s4-title">4. Avizier actualizat</h3>
-          <p id="s4-desc">Tabelul se completează automat și poate fi deschis de chiriași direct din link.</p>
+          <p id="s4-desc"><span class="img-link" onclick="openImg('img/avizier.jpg', 'avizier')">Tabelul</span> se completează automat și poate fi deschis de chiriași direct din link.</p>
         </div>
       </div>
     </section>
@@ -341,6 +418,15 @@
     </div>
   </footer>
 
+  <!-- Lightbox Popup -->
+  <div id="lightbox" class="lightbox" onclick="closeImg(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close" onclick="closeImg()" aria-label="Închide">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
   <script>
     let currentLang = 'ro';
 
@@ -349,6 +435,39 @@
     const _ph = "KzQxIDc4IDY5NiA0OSA5Ng==";
     const _wa = "NDE3ODY5NjQ5OTY=";
 
+    const captions = {
+      ro: {
+        contor: "Exemplu de contor (date anonimizate)",
+        indexuriMana: "Indexuri scrise de mână",
+        raportErori: "Raport generat automat cu posibile erori / alerte de consum",
+        facturaApa: "Exemplu factură apă (date anonimizate)",
+        facturaEl: "Exemplu factură electricitate (date anonimizate)",
+        emailGlobal: "Exemplu email global trimis către toți chiriașii",
+        emailPers: "Exemplu email personalizat trimis către un chiriaș",
+        avizier: "Exemplu avizier digital actualizat automat"
+      },
+      en: {
+        contor: "Sample meter photo (anonymized data)",
+        indexuriMana: "Handwritten meter readings",
+        raportErori: "Automatically generated report with potential reading errors / alerts",
+        facturaApa: "Sample water invoice (anonymized data)",
+        facturaEl: "Sample electricity invoice (anonymized data)",
+        emailGlobal: "Sample group email sent to all tenants",
+        emailPers: "Sample personalized email sent to a single tenant",
+        avizier: "Sample automatically updated digital notice board"
+      },
+      fr: {
+        contor: "Exemple de compteur (données anonymisées)",
+        indexuriMana: "Relevés d'index manuscrits",
+        raportErori: "Rapport généré automatiquement avec les erreurs / alertes potentielles",
+        facturaApa: "Exemple de facture d'eau (données anonymisées)",
+        facturaEl: "Exemple de facture d'électricité (données anonymisées)",
+        emailGlobal: "Exemple d'e-mail groupé envoyé à tous les locataires",
+        emailPers: "Exemple d'e-mail personnalisé envoyé à un locataire",
+        avizier: "Exemple de tableau d'affichage numérique mis à jour"
+      }
+    };
+
     const translations = {
       ro: {
         title: "Automatizare Utilități & Indexuri | Pentru Mici Imobile",
@@ -356,14 +475,15 @@
         heroSub: "Soluție automatizată pentru proprietari și administratori de imobile.<br>Verificarea indexurilor, pentru a elimina erorile înainte de transmiterea către furnizori.<br>Citirea facturilor, notificări prin email către chiriași și avizier digital.",
         heroCta: "Solicitați un demo rapid",
         stepsTitle: "Cum funcționează (în 4 pași simpli)",
+        stepsHint: "Apăsați pe cuvintele subliniate pentru a vedea exemple reale.",
         s1Title: "1. Indexurile analizate",
-        s1Desc: "Sistemul extrage valorile din poza sau PDF-ul cu indexurile (scrise de mână sau tipărite), compară cu lunile anterioare și semnalează imediat orice index scăzut sau consum neobișnuit.",
+        s1Desc: "Sistemul extrage valorile din <span class=\"img-link\" onclick=\"openImg('img/contor.jpg', 'contor')\">poza</span> sau PDF-ul cu <span class=\"img-link\" onclick=\"openImg('img/indexuri-mana.jpg', 'indexuriMana')\">indexurile (scrise de mână</span> sau tipărite), compară cu lunile anterioare și generează <span class=\"img-link\" onclick=\"openImg('img/raport-erori.jpg', 'raportErori')\">raportul</span> semnalând imediat orice index scăzut sau consum neobișnuit.",
         s2Title: "2. Primiți facturile",
-        s2Desc: "Păstrați facturile de la furnizor (apă, electricitate, gaze, salubritate).",
-        s3Title: "3. Citire",
-        s3Desc: "Sistemul extrage valorile din facturi și trimite notificări chiriașilor.",
+        s2Desc: "Păstrați facturile de la furnizor (<span class=\"img-link\" onclick=\"openImg('img/factura-apa.jpg', 'facturaApa')\">apă</span>, <span class=\"img-link\" onclick=\"openImg('img/factura-electricitate.jpg', 'facturaEl')\">electricitate</span>, gaze, salubritate).",
+        s3Title: "3. Citire automată",
+        s3Desc: "Sistemul extrage valorile din facturi și trimite notificări chiriașilor (<span class=\"img-link\" onclick=\"openImg('img/email-global.jpg', 'emailGlobal')\">email global</span> sau <span class=\"img-link\" onclick=\"openImg('img/email-personalizat.jpg', 'emailPers')\">email personalizat</span>).",
         s4Title: "4. Avizier actualizat",
-        s4Desc: "Tabelul se completează automat și poate fi deschis de chiriași direct din link.",
+        s4Desc: "<span class=\"img-link\" onclick=\"openImg('img/avizier.jpg', 'avizier')\">Tabelul</span> se completează automat și poate fi deschis de chiriași direct din link.",
         plansTitle: "Alegeți varianta potrivită",
         p1Title: "Pachetul 1 — Instalare „la cheie”",
         p1Price: '250 € <small>(o singură dată)</small>',
@@ -407,14 +527,15 @@
         heroSub: "Automated solution for landlords and property managers.<br>Meter reading verification to eliminate errors before submitting to suppliers.<br>Invoice reading, email notifications to tenants, and a digital notice board.",
         heroCta: "Request a quick demo",
         stepsTitle: "How it works (in 4 simple steps)",
+        stepsHint: "Click the underlined words to see real examples.",
         s1Title: "1. Meter readings analyzed",
-        s1Desc: "The system extracts values from the photo or PDF of the meter readings (handwritten or printed), compares them with previous months, and immediately flags any drop or unusual consumption.",
+        s1Desc: "The system extracts values from the <span class=\"img-link\" onclick=\"openImg('img/contor.jpg', 'contor')\">photo</span> or PDF of the <span class=\"img-link\" onclick=\"openImg('img/indexuri-mana.jpg', 'indexuriMana')\">meter readings (handwritten</span> or printed), compares them with previous months, and generates a <span class=\"img-link\" onclick=\"openImg('img/raport-erori.jpg', 'raportErori')\">report</span> immediately flagging any drop or unusual consumption.",
         s2Title: "2. Receive the bills",
-        s2Desc: "Keep the supplier invoices (water, electricity, gas, waste collection).",
+        s2Desc: "Keep the supplier invoices (<span class=\"img-link\" onclick=\"openImg('img/factura-apa.jpg', 'facturaApa')\">water</span>, <span class=\"img-link\" onclick=\"openImg('img/factura-electricitate.jpg', 'facturaEl')\">electricity</span>, gas, waste collection).",
         s3Title: "3. Automatic reading",
-        s3Desc: "The system extracts values from the invoices and sends notifications to tenants.",
+        s3Desc: "The system extracts values from the invoices and sends notifications to tenants (<span class=\"img-link\" onclick=\"openImg('img/email-global.jpg', 'emailGlobal')\">group email</span> or <span class=\"img-link\" onclick=\"openImg('img/email-personalizat.jpg', 'emailPers')\">personalized email</span>).",
         s4Title: "4. Updated notice board",
-        s4Desc: "The spreadsheet updates automatically and tenants can open it directly via link.",
+        s4Desc: "The <span class=\"img-link\" onclick=\"openImg('img/avizier.jpg', 'avizier')\">spreadsheet</span> updates automatically and tenants can open it directly via link.",
         plansTitle: "Choose the option that fits you",
         p1Title: "Package 1 — Turnkey setup",
         p1Price: '250 € <small>(one-time)</small>',
@@ -458,14 +579,15 @@
         heroSub: "Solution automatisée pour propriétaires et gestionnaires d'immeubles.<br>Vérification des index pour éliminer les erreurs avant l'envoi aux fournisseurs.<br>Lecture des factures, notifications par e-mail aux locataires et tableau d'affichage numérique.",
         heroCta: "Demander une démo rapide",
         stepsTitle: "Comment ça marche (en 4 étapes simples)",
+        stepsHint: "Cliquez sur les mots soulignés pour voir des exemples réels.",
         s1Title: "1. Index analysés",
-        s1Desc: "Le système extrait les valeurs de la photo ou du PDF des relevés (manuscrits ou imprimés), compare avec les mois précédents et signale immédiatement toute baisse d'index ou consommation inhabituelle.",
+        s1Desc: "Le système extrait les valeurs de la <span class=\"img-link\" onclick=\"openImg('img/contor.jpg', 'contor')\">photo</span> ou du PDF des <span class=\"img-link\" onclick=\"openImg('img/indexuri-mana.jpg', 'indexuriMana')\">relevés (manuscrits</span> ou imprimés), compare avec les mois précédents et génère un <span class=\"img-link\" onclick=\"openImg('img/raport-erori.jpg', 'raportErori')\">rapport</span> signalant immédiatement toute baisse d'index ou consommation inhabituelle.",
         s2Title: "2. Vous recevez les factures",
-        s2Desc: "Conservez les factures du fournisseur (eau, électricité, gaz, déchets).",
+        s2Desc: "Conservez les factures du fournisseur (<span class=\"img-link\" onclick=\"openImg('img/factura-apa.jpg', 'facturaApa')\">eau</span>, <span class=\"img-link\" onclick=\"openImg('img/factura-electricitate.jpg', 'facturaEl')\">électricité</span>, gaz, déchets).",
         s3Title: "3. Lecture automatique",
-        s3Desc: "Le système extrait les valeurs des factures et envoie des notifications aux locataires.",
+        s3Desc: "Le système extrait les valeurs des factures et envoie des notifications aux locataires (<span class=\"img-link\" onclick=\"openImg('img/email-global.jpg', 'emailGlobal')\">e-mail groupé</span> ou <span class=\"img-link\" onclick=\"openImg('img/email-personalizat.jpg', 'emailPers')\">e-mail personnalisé</span>).",
         s4Title: "4. Tableau mis à jour",
-        s4Desc: "Le tableau se met à jour automatiquement et peut être ouvert par les locataires via un simple lien.",
+        s4Desc: "Le <span class=\"img-link\" onclick=\"openImg('img/avizier.jpg', 'avizier')\">tableau</span> se met à jour automatiquement et peut être ouvert par les locataires via un simple lien.",
         plansTitle: "Choisissez la formule qui vous convient",
         p1Title: "Pack 1 — Installation « clé en main »",
         p1Price: '250 € <small>(paiement unique)</small>',
@@ -505,6 +627,25 @@
       }
     };
 
+    function openImg(src, captionKey) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightbox-img");
+      const cap = document.getElementById("lightbox-caption");
+      img.src = src;
+      cap.textContent = captions[currentLang][captionKey] || "";
+      lb.classList.add("open");
+    }
+
+    function closeImg() {
+      const lb = document.getElementById("lightbox");
+      lb.classList.remove("open");
+      document.getElementById("lightbox-img").src = "";
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") closeImg();
+    });
+
     function setLang(lang) {
       currentLang = lang;
       const t = translations[lang];
@@ -514,14 +655,15 @@
       document.getElementById("hero-sub").innerHTML = t.heroSub;
       document.getElementById("hero-cta").textContent = t.heroCta;
       document.getElementById("steps-title").textContent = t.stepsTitle;
+      document.getElementById("steps-hint").textContent = t.stepsHint;
       document.getElementById("s1-title").textContent = t.s1Title;
-      document.getElementById("s1-desc").textContent = t.s1Desc;
+      document.getElementById("s1-desc").innerHTML = t.s1Desc;
       document.getElementById("s2-title").textContent = t.s2Title;
-      document.getElementById("s2-desc").textContent = t.s2Desc;
+      document.getElementById("s2-desc").innerHTML = t.s2Desc;
       document.getElementById("s3-title").textContent = t.s3Title;
-      document.getElementById("s3-desc").textContent = t.s3Desc;
+      document.getElementById("s3-desc").innerHTML = t.s3Desc;
       document.getElementById("s4-title").textContent = t.s4Title;
-      document.getElementById("s4-desc").textContent = t.s4Desc;
+      document.getElementById("s4-desc").innerHTML = t.s4Desc;
       document.getElementById("plans-title").textContent = t.plansTitle;
       document.getElementById("p1-title").textContent = t.p1Title;
       document.getElementById("p1-price").innerHTML = t.p1Price;
